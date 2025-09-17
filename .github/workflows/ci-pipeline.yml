@@ -1,0 +1,29 @@
+# The name of your workflow. This will show up in the Actions tab on GitHub.
+name: CI Build Pipeline
+
+# This section defines when the workflow will run.
+# We're telling it to run every time code is pushed to the "main" branch.
+on:
+  push:
+    branches: [ "main" ]
+
+# This section defines the jobs to be run. We only have one job, called "build".
+jobs:
+  build:
+    # The job will run on the latest version of Ubuntu Linux.
+    runs-on: ubuntu-latest
+
+    # This section lists the steps the job will perform in order.
+    steps:
+      # Step 1: Checks out your repository's code so the job can access it.
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # Step 2: Sets up Docker's build tools.
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Step 3: Runs the 'docker build' command, just like you did on your computer.
+      # We tag the image with a unique ID from the commit (github.sha).
+      - name: Build the Docker image
+        run: docker build -t aiops-app:${{ github.sha }} .
