@@ -1,14 +1,15 @@
-# app.py
-from flask import Flask, request, jsonify
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return "Welcome to the AI-Powered DevOps Project!"
+    """This function now renders the HTML page."""
+    return render_template('index.html')
 
 @app.route('/predict', methods=['POST'])
 def predict():
+    """This endpoint remains the same for your AI model."""
     data = request.get_json()
     try:
         number = data['number']
